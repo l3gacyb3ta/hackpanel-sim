@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["crates/hackpanel-device", "crates/usbip", "crates/hackpanel-sim"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.95"
+license = "MIT"
+repository = "https://github.com/hackclub/hackpanel-simulator"
+
+[workspace.dependencies]
+hackpanel-device = { path = "crates/hackpanel-device" }
+usbip = { path = "crates/usbip" }
+
+# The pixel/GUI stack is version-locked: pixels 0.17 and egui-wgpu 0.35 both build
+# against wgpu 29, which lets the egui overlay render into the same surface and
+# device that `pixels` owns. Bumping one without the other splits wgpu in two and
+# the types stop lining up.
+pixels = "0.17"
+egui = "0.35"
+egui-wgpu = "0.35"
+egui-winit = { version = "0.35", default-features = false }
+winit = "0.30"
+
+clap = { version = "4", features = ["derive"] }
+font8x8 = "0.3"
+log = "0.4"
+env_logger = "0.11"
+png = "0.18"
+
+[profile.release]
+opt-level = 2

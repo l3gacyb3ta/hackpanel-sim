@@ -1,0 +1,30 @@
+[package]
+name = "hackpanel-sim"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "Simulator for the Hack Club HackPanel: a USB/IP device you can write a real driver against"
+
+[[bin]]
+name = "hackpanel-sim"
+path = "src/main.rs"
+
+[[bin]]
+name = "hpctl"
+path = "src/bin/hpctl.rs"
+
+[dependencies]
+hackpanel-device.workspace = true
+usbip.workspace = true
+
+clap.workspace = true
+env_logger.workspace = true
+log.workspace = true
+png.workspace = true
+
+pixels.workspace = true
+egui.workspace = true
+egui-wgpu.workspace = true
+egui-winit.workspace = true
+winit.workspace = true

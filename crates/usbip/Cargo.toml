@@ -1,0 +1,10 @@
+[package]
+name = "usbip"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "A USB/IP device-side server and a minimal USB device model, in safe std Rust"
+
+[dependencies]
+log.workspace = true
